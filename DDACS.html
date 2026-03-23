@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAA Cheatsheet – CosC 90</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --border: #dde1ec;
+    --accent1: #0077cc;
+    --accent2: #e03c3c;
+    --accent3: #2e8b00;
+    --accent4: #c87800;
+    --text: #1a1d2e;
+    --muted: #6b7290;
+    --case1: #e8f2fb;
+    --case2: #eafae8;
+    --case3: #fce8e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    width: 1100px;
+    margin: 0 auto;
+    padding: 18px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 2px solid var(--accent1);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--accent1);
+    text-shadow: 0 0 20px rgba(0,119,204,0.2);
+  }
+  .header .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .header .tag {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    background: var(--accent1);
+    color: #fff;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 3px;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 3px 0 0 3px;
+  }
+  .card.c1::before { background: var(--accent1); }
+  .card.c2::before { background: var(--accent2); }
+  .card.c3::before { background: var(--accent3); }
+  .card.c4::before { background: var(--accent4); }
+  .card.span2 { grid-column: span 2; }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+  }
+  .c1 .card-title { color: var(--accent1); }
+  .c2 .card-title { color: var(--accent2); }
+  .c3 .card-title { color: var(--accent3); }
+  .c4 .card-title { color: var(--accent4); }
+
+  code, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #1a6e00;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .badge.big-o { background: rgba(255,107,107,0.2); color: var(--accent2); border: 1px solid var(--accent2); }
+  .badge.big-t { background: rgba(0,229,255,0.15); color: var(--accent1); border: 1px solid var(--accent1); }
+  .badge.big-w { background: rgba(184,255,101,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+
+  .row { display: flex; gap: 6px; align-items: baseline; margin-bottom: 4px; }
+  .label { color: var(--muted); font-size: 10px; min-width: 80px; }
+
+  .divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+  .ex-box {
+    background: rgba(0,0,0,0.04);
+    border-left: 2px solid var(--accent4);
+    padding: 5px 7px;
+    margin-top: 5px;
+    border-radius: 0 2px 2px 0;
+  }
+  .ex-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--accent4);
+    font-weight: 700;
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* Asymptotic notation table */
+  .notif-table { width: 100%; border-collapse: collapse; }
+  .notif-table td { padding: 3px 4px; font-size: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .notif-table td:first-child { font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+
+  /* Growth order strip */
+  .growth-strip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0,0,0,0.05);
+    padding: 5px 8px;
+    border-radius: 2px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+  }
+  .growth-strip span { color: var(--muted); }
+  .growth-strip code { color: var(--accent1); font-size: 10px; }
+
+  /* Cases for Master Theorem */
+  .case-row {
+    padding: 4px 7px;
+    border-radius: 2px;
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+  .case-row.case1 { background: var(--case1); border-left: 2px solid var(--accent1); }
+  .case-row.case2 { background: var(--case2); border-left: 2px solid var(--accent3); }
+  .case-row.case3 { background: var(--case3); border-left: 2px solid var(--accent2); }
+  .case-row .cond { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 9px; color: var(--muted); }
+  .case-row .res { font-family: 'IBM Plex Mono', monospace; font-size: 10px; }
+
+  /* Recurrence methods */
+  .method-pill {
+    display: inline-block;
+    font-size: 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+  }
+  .pill-sub { background: rgba(255,200,87,0.2); color: var(--accent4); }
+  .pill-tree { background: rgba(184,255,101,0.15); color: var(--accent3); }
+
+  .step { display: flex; gap: 5px; margin-bottom: 3px; font-size: 10px; }
+  .step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent4);
+    min-width: 14px;
+  }
+
+  /* Complexity hierarchy */
+  .hier { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+  .hier-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 2px 5px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+  }
+  .h-slow { background: rgba(255,107,107,0.12); }
+  .h-fast { background: rgba(0,229,255,0.08); }
+  .h-bar { height: 6px; border-radius: 1px; }
+
+  /* Footer */
+  .footer {
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>DAA CHEATSHEET</h1>
+  <div class="sub">CosC 90 · Design & Analysis of Algorithms · BSCS 3-2</div>
+  <div class="tag">MIDTERM READY</div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="grid">
+
+  <!-- CARD 1: Asymptotic Notation -->
+  <div class="card c1">
+    <div class="card-title">Asymptotic Notation</div>
+    <table class="notif-table">
+      <tr>
+        <td><span class="badge big-o">Big-O O(…)</span></td>
+        <td><strong>Upper Bound</strong> — worst case / highest growth rate</td>
+      </tr>
+      <tr>
+        <td><span class="badge big-t">Big-Θ Θ(…)</span></td>
+        <td><strong>Tight Bound</strong> — average / both upper & lower</td>
+      </tr>
+      <tr>
+        <td><span class="badge big-w">Big-Ω Ω(…)</span></td>
+        <td><strong>Lower Bound</strong> — best case / slowest route rate</td>
+      </tr>
+    </table>
+    <div class="divider"></div>
+    <div style="font-size:10px;color:var(--muted);">Formal definitions:</div>
+    <div style="font-size:10px;margin-top:3px;">
+      <code>T(n) ≤ c·f(n)</code> → <code>T(n) = O(f(n))</code><br>
+      <code>T(n) ≥ c·f(n)</code> → <code>T(n) = Ω(f(n))</code><br>
+      <code>c₀·f(n) ≤ T(n) ≤ c₁·f(n)</code> → <code>T(n) = Θ(f(n))</code>
+    </div>
+    <div class="growth-strip">
+      <span>Ω</span>
+      <code>1</code><span>≤</span><code>√n</code><span>≤</span><code>logn</code><span>≤</span><code>n</code><span>≤</span><code>n²</code><span>≤</span><code>n³</code><span>≤</span><code>2ⁿ</code><span>≤</span><code>3ⁿ</code>
+      <span>O</span>
+    </div>
+    <div class="ex-box">
+      <div class="ex-label">▸ EXAMPLE</div>
+      <code>T(n) = 100n³ + 2n + 5n·log₄n/log₂n</code><br>
+      → gets highest term → <code style="color:var(--accent2);">O(n³)</code>
+    </div>
+  </div>
+
+  <!-- CARD 2: Computing T(n) -->
+  <div class="card c2">
+    <div class="card-title">Computing T(n)</div>
+    <div class="row"><div class="label">Loop (n times):</div><code>O(n)</code></div>
+    <div class="row"><div class="label">Single op:</div><code>O(1)</code></div>
+    <div class="row"><div class="label">Nested loops:</div><code>O(n²)</code></div>
+    <div class="row"><div class="label">Binary halving:</div><code>O(log n)</code></div>
+    <div class="divider"></div>
+    <div style="font-size:9px;color:var(--muted);margin-bottom:4px;">Drop constants; keep highest-order term.</div>
+
+    <div class="ex-box">
+      <div class="ex-label">▸ EX 1 – O(1)</div>
+      <code>def T(n):</code><br>
+      <code>&nbsp;&nbsp;print n &nbsp;→ 1 time</code><br>
+      <code>T(n) = c &nbsp;→ O(1)</code>
+    </div>
+    <div class="ex-box" style="margin-top:4px;">
+      <div class="ex-label">▸ EX 2 – O(n)</div>
+      <code>for i in n: &nbsp;&nbsp;&nbsp;→ n times</code><br>
+      <code>&nbsp;&nbsp;print n &nbsp;&nbsp;&nbsp;&nbsp;→ 1 time</code><br>
+      <code>T(n) = c·n + c → O(n)</code>
+    </div>
+    <div class="ex-box" style="margin-top:4px;">
+      <div class="ex-label">▸ EX 3 – O(n log n)</div>
+      <code>for i in n:</code><br>
+      <code>&nbsp;&nbsp;if (i=n): j=n/2</code><br>
+      <code>&nbsp;&nbsp;&nbsp;&nbsp;if (i=j): return i</code><br>
+      <code>T(n) = n·logn + O(1) → O(n log n)</code>
+    </div>
+    <div class="ex-box" style="margin-top:4px;">
+      <div class="ex-label">▸ EX 4 – Drop lower terms</div>
+      <code>T(n) = √n + n² + n³ + 100n³</code><br>
+      → <code style="color:var(--accent2);">O(n³)</code>
+    </div>
+  </div>
+
+  <!-- CARD 3: Recurrence Relations -->
+  <div class="card c3">
+    <div class="card-title">Recurrence Relations</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">A math function that calls itself (decreasing function)</div>
+
+    <span class="method-pill pill-sub">SUBSTITUTION METHOD</span>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Direct formula approach — expand, find pattern, assume k=n</div>
+    <div class="ex-box">
+      <div class="ex-label">▸ T(n) = T(n-1) + 1</div>
+      <code>1st: T(n-1) = T(n-2) + 1</code><br>
+      <code>2nd: T(n) = (T(n-2)+1)+1</code><br>
+      <code>kth: T(n) = T(n-k) + k</code><br>
+      Assume k=n → <code>T(n) = T(0) + n</code><br>
+      → <code style="color:var(--accent2);">T(n) = O(n)</code>
+    </div>
+
+    <div class="divider"></div>
+    <span class="method-pill pill-tree">RECURSION TREE METHOD</span>
+    <div class="ex-box">
+      <div class="ex-label">▸ Fibonacci T(n) = 2ⁿT(n-1) + 2ⁿ+1</div>
+      <code>T(n) = 2ⁿ·T(0) + 2ⁿ + 1</code><br>
+      <code>T(n) = 0 + 2ⁿ + 1</code><br>
+      → <code style="color:var(--accent2);">T(n) = O(2ⁿ)</code><br><br>
+      <span style="color:var(--muted);font-size:9px;">Fib(n-1)+Fib(n-2) ≡ 2·Fib(n-1)</span>
+    </div>
+    <div class="ex-box" style="margin-top:4px;">
+      <div class="ex-label">▸ T(n) = T(n-1)+1, T(0)=0</div>
+      <code>Tree goes n levels deep</code><br>
+      <code>Each level adds 1 work</code><br>
+      → <code style="color:var(--accent2);">T(n) = O(n)</code>
+    </div>
+  </div>
+
+  <!-- CARD 4: Divide & Conquer + Recursion Tree -->
+  <div class="card c4">
+    <div class="card-title">Divide & Conquer</div>
+    <div class="row"><div class="label">Base:</div><code>smallest input O(1)</code></div>
+    <div class="row"><div class="label">Divide:</div><code>split into units (n/2)</code></div>
+    <div class="row"><div class="label">Conquer:</div><code>combine results O(n)</code></div>
+    <div style="font-size:10px;margin-top:4px;"><span style="color:var(--muted);">Recurrence form: </span><code>T(n) = 2T(n/2) + O(n)</code></div>
+
+    <div class="divider"></div>
+    <div style="font-size:9px;color:var(--muted);margin-bottom:3px;">Recursion Tree for <code>T(n) = 2T(n/2)</code></div>
+    <div style="background:rgba(0,0,0,0.05);padding:5px 7px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:9px;line-height:1.6;color:#1a1d2e;">
+      Level 0: T(n) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ n<br>
+      Level 1: T(n/2) T(n/2) &nbsp;→ n/2+n/2<br>
+      Level 2: x4 nodes &nbsp;&nbsp;&nbsp;&nbsp;→ n/4+…+n/4<br>
+      …<br>
+      Level i: 2ⁱ nodes &nbsp;&nbsp;&nbsp;&nbsp;→ n/2ⁱ × 2ⁱ = n<br>
+      Stop when n/2ⁱ = 1 → i = log₂n<br>
+      <span style="color:var(--accent4);">T(n) = n·log₂n → O(n log n)</span>
+    </div>
+
+    <div class="ex-box" style="margin-top:5px;">
+      <div class="ex-label">▸ Merge Sort pattern</div>
+      <code>T(n) = 2T(n/2) + O(n)</code><br>
+      a=2, b=2 → log₂2 = 1, k=1<br>
+      Case 2,1 → <code style="color:var(--accent2);">T(n) = Θ(n log n)</code>
+    </div>
+  </div>
+
+  <!-- CARD 5: Master Theorem (span 2) -->
+  <div class="card c1 span2">
+    <div class="card-title">Master Theorem</div>
+    <div style="font-size:10px;margin-bottom:6px;">
+      For <code>T(n) = aT(n/b) + f(n)</code> where <code>a ≥ 1, b > 1</code> and <code>f(n) = Θ(nᵏ logᵖ n)</code>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+      <div>
+        <div class="case-row case1">
+          <div class="cond">CASE 1: log_b(a) > k</div>
+          <div class="res"><code>T(n) = Θ(n^log_b(a))</code></div>
+        </div>
+      </div>
+      <div>
+        <div class="case-row case2">
+          <div class="cond">CASE 2: log_b(a) = k</div>
+          <div class="res">
+            p > -1: <code>T(n) = Θ(nᵏ log^(p+1) n)</code><br>
+            p = -1: <code>T(n) = Θ(nᵏ log log n)</code><br>
+            p < -1: <code>T(n) = Θ(nᵏ)</code>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="case-row case3">
+          <div class="cond">CASE 3: log_b(a) < k</div>
+          <div class="res">
+            p ≥ 0: <code>T(n) = Θ(nᵏ logᵖ n)</code><br>
+            p < 0: <code>T(n) = O(nᵏ)</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px;">
+      <div class="ex-box">
+        <div class="ex-label">▸ EX 1</div>
+        <code>T(n) = 2T(n/2) + O(n)</code><br>
+        a=2 b=2 k=1 p=0<br>
+        log₂2 = 1 = k → <strong>Case 2,1</strong><br>
+        <code style="color:var(--accent3);">Θ(n log n)</code>
+      </div>
+      <div class="ex-box">
+        <div class="ex-label">▸ EX 2</div>
+        <code>T(n) = T(n/3) + 1</code><br>
+        a=1 b=3 k=0 p=0<br>
+        log₃1 = 0 = k → <strong>Case 2,1</strong><br>
+        <code style="color:var(--accent3);">Θ(log n)</code>
+      </div>
+      <div class="ex-box">
+        <div class="ex-label">▸ EX 3</div>
+        <code>T(n) = 9T(n/67) + n³log³n</code><br>
+        a=9 b=67 k=3 p=3<br>
+        log₆₇9 ≤ 3 → <strong>Case 3,1</strong><br>
+        <code style="color:var(--accent3);">Θ(n³ log³ n)</code>
+      </div>
+      <div class="ex-box">
+        <div class="ex-label">▸ EX 4</div>
+        <code>T(n) = 5T(2n/3) + n²</code><br>
+        a=5 b=2/3 k=2 p=0<br>
+        log_(2/3)5 = -3.96 < 2 → <strong>Case 3,1</strong><br>
+        <code style="color:var(--accent3);">Θ(n²)</code>
+      </div>
+      <div class="ex-box">
+        <div class="ex-label">▸ EX 5</div>
+        <code>T(n) = 10T(n/2) + 1</code><br>
+        a=10 b=2 k=0 p=0<br>
+        log₂10 ≈ 3 > 0 → <strong>Case 1</strong><br>
+        <code style="color:var(--accent3);">Θ(n^log₂10) = Θ(n³)</code>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>CosC 90 – Design & Analysis of Algorithms | Midterm Cheatsheet</span>
+  <span>Topics: Asymptotic Analysis · T(n) Computation · Recurrence Relations · Divide & Conquer · Master Theorem</span>
+  <span>BSCS 3-2</span>
+</div>
+
+</body>
+</html>
